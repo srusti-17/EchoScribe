@@ -1,1 +1,33 @@
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+cookies.txt
+.streamlit/secrets.toml
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Downloaded media and generated files
+downloades/
+downloads/
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.mp4
+
+# Vector database
+vector_db/
+
+# IDE
+.vscode/
+.idea/

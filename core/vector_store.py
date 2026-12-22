@@ -50,10 +50,14 @@ def load_vector_store() ->Chroma:
 
     return vector_store
 
-def get_retriever(vector_store : Chroma, k :int = 4):
+def get_retriever(vector_store: Chroma = None, k: int = 4):
+
+    if vector_store is None:
+        vector_store = load_vector_store()
+
     return vector_store.as_retriever(
-        search_type = 'similarity',
-        search_kwargs = {"k":k}
+        search_type="similarity",
+        search_kwargs={"k": k}
     )
 
 

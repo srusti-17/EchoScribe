@@ -1,13 +1,27 @@
-import streamlit as st
+
+import os
 import time
+import streamlit as st
 from dotenv import load_dotenv
+
+# Load environment variables FIRST
+load_dotenv()
+
+SARVAM_API_KEY = os.getenv("SARVAM_API_KEY")
+
+# Import project modules AFTER loading .env
 from utils.audio_processor import process_input
 from core.transcriber import transcribe_all
 from core.summarizer import summarize, generate_title
-from core.extractor import extract_action_items, extract_key_decisions, extract_questions
+from core.extractor import (
+    extract_action_items,
+    extract_key_decisions,
+    extract_questions
+)
 from core.rag_engine import build_rag_chain, ask_question
 
-load_dotenv()
+
+SARVAM_API_KEY = os.getenv("SARVAM_API_KEY")
 
 # ─── Page Config ────────────────────────────────────────────────────────────────
 st.set_page_config(
