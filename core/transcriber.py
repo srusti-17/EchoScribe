@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+
+load_dotenv()
 import whisper
 import os
 import requests
@@ -30,11 +33,15 @@ def load_model():
 
 
 def transcribe_chunk_whisper(chunk_path: str) -> str:
+    model = load_model()
 
-    model = load_model()  
+    result = model.transcribe(
+        chunk_path,
+        task="transcribe",
+        fp16=False
+    )
 
-    result = model.transcribe(chunk_path, task="transcribe")  
-    return result["text"]  
+    return result["text"]
 
 
 def _send_to_sarvam(piece_path: str) -> str:
